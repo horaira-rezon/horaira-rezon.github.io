@@ -1121,8 +1121,24 @@ font-size:1.4rem;
 #header .profile-img{
 max-height:44svh;
 }
+.hero-affiliation{
+margin:.55rem 0 0;
+display:flex;
+justify-content:center;
+max-width:100%;
+}
+.affiliation-badge{
+font-size:.78rem;
+padding:.3rem .75rem .3rem .58rem;
+gap:.45rem;
+max-width:100%;
+text-align:center;
+}
+.affiliation-badge:hover{
+transform:none;
+}
 .hero-role{
-margin:.5rem 0 .2rem;
+margin:.7rem 0 .2rem;
 font-size:.72rem;
 letter-spacing:.14em;
 }

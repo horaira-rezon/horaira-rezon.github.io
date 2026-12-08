@@ -2117,8 +2117,93 @@ html.js .slide-up.visible .technicality-container .tech-box{
   0%{ background-position:100% 0; }
   60%, 100%{ background-position:0% 0; }
 }
+.visually-hidden:where(:not(:focus-within, :active)){
+  position:absolute !important;
+  clip-path:inset(50%) !important;
+  overflow:hidden !important;
+  width:1px !important;
+  height:1px !important;
+  margin:-1px !important;
+  padding:0 !important;
+  border:0 !important;
+  white-space:nowrap !important;
+}
+.hero-affiliation{
+  margin:0.45rem 0 0;
+}
+.affiliation-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:0.55rem;
+  min-block-size:2rem;
+  padding:0.36rem 0.9rem 0.36rem 0.65rem;
+  border-radius:0.35rem 1.25rem 1.25rem 0.35rem;
+  background:rgba(255, 255, 255, 0.035);
+  border:1px solid rgba(255, 255, 255, 0.14);
+  font-size:0.9rem;
+  font-weight:300;
+  line-height:1.4;
+  letter-spacing:0.02em;
+  color:rgba(255, 255, 255, 0.72);
+  text-decoration:none;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  transition:transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
+}
+.affiliation-dot{
+  flex-shrink:0;
+  width:0.42rem;
+  height:0.42rem;
+  border-radius:50%;
+  background:#2e8de6;
+  box-shadow:0 0 0 3px rgba(46, 141, 230, 0.18);
+  transition:box-shadow 0.3s ease;
+}
+.affiliation-text strong{
+  font-weight:500;
+  color:#dbe9f4;
+  transition:color 0.3s ease;
+}
+.affiliation-arrow{
+  flex-shrink:0;
+  font-size:0.7rem;
+  color:rgba(255, 255, 255, 0.55);
+  transform:rotate(-45deg);
+  transition:transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+.affiliation-badge:hover{
+  background:rgba(46, 141, 230, 0.1);
+  color:rgba(255, 255, 255, 0.9);
+  transform:translateY(-1px);
+}
+.affiliation-badge:hover .affiliation-dot{
+  box-shadow:0 0 0 4px rgba(46, 141, 230, 0.28);
+}
+.affiliation-badge:hover .affiliation-text strong{
+  color:#ffffff;
+}
+.affiliation-badge:hover .affiliation-arrow{
+  color:#2e8de6;
+  transform:rotate(-45deg) translateX(2px);
+}
+.affiliation-badge:focus:not(:focus-visible){
+  outline:none;
+}
+.affiliation-badge:focus-visible{
+  outline:2px solid #2e8de6;
+  outline-offset:3px;
+}
+@media (forced-colors: active){
+  .affiliation-badge{
+    border-color:LinkText;
+  }
+  .affiliation-dot{
+    background:Highlight;
+    border:1px solid CanvasText;
+  }
+}
 .hero-role{
-  margin:0.9rem 0 0.4rem;
+  margin:0.95rem 0 0.4rem;
   font-size:0.95rem;
   font-weight:400;
   letter-spacing:0.24em;
@@ -2244,6 +2329,7 @@ html.js #header .profile-img{
 }
 html.js #header .greet,
 html.js #header .name,
+html.js #header .hero-affiliation,
 html.js #header .hero-role,
 html.js #header .typewriter,
 html.js #header .hero-actions,
@@ -2252,7 +2338,8 @@ html.js #header .hero-stats{
 }
 html.js #header .greet{ animation-delay:0.25s; }
 html.js #header .name{ animation-delay:0.38s; }
-html.js #header .hero-role{ animation-delay:0.5s; }
+html.js #header .hero-affiliation{ animation-delay:0.46s; }
+html.js #header .hero-role{ animation-delay:0.53s; }
 html.js #header .typewriter{ animation-delay:0.6s; }
 html.js #header .hero-actions{ animation-delay:0.72s; }
 html.js #header .hero-stats{ animation-delay:0.85s; }
@@ -2268,12 +2355,17 @@ html.js #header .hero-stats{ animation-delay:0.85s; }
   html.js #header .profile-img,
   html.js #header .greet,
   html.js #header .name,
+  html.js #header .hero-affiliation,
   html.js #header .hero-role,
   html.js #header .typewriter,
   html.js #header .hero-actions,
   html.js #header .hero-stats,
   .name-accent{
     animation:none;
+  }
+  .affiliation-badge,
+  .affiliation-arrow{
+    transition:none;
   }
 }
 
