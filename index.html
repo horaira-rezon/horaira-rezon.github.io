@@ -11,9 +11,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#1c1c1c">
 
-  <link rel="stylesheet" href="assets/css/desktop-dark.css?v=20261230e">
-  <link rel="stylesheet" href="assets/css/mobile-dark.css?v=20261230e" media="screen and (max-width: 768px)">
-  <link id="theme-style" rel="stylesheet" href="assets/css/desktop-light.css?v=20261120a" disabled>
+  <link rel="stylesheet" href="assets/css/desktop-dark.css?v=20261231g">
+  <link rel="stylesheet" href="assets/css/mobile-dark.css?v=20261231g" media="screen and (max-width: 768px)">
+  <link id="theme-style" rel="stylesheet" href="assets/css/desktop-light.css?v=20261230h" disabled>
   <link id="mobile-theme-style" rel="stylesheet" href="assets/css/mobile-light.css?v=20261120a" media="screen and (max-width: 768px)" disabled>
   <script>
     document.documentElement.classList.add("js");
@@ -82,6 +82,9 @@
 </header>
 
 <section id="header" class="section fade-in">
+<div class="hero-bg" aria-hidden="true">
+  <svg id="hero-circuit" class="hero-circuit" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
 <div class="header-container">
     <img src="assets/images/profile/horaira-rezon.png" class="profile-img" alt="Md. Abu Horaira Al Rezon"/>
     <div class="header-text">
@@ -142,7 +145,7 @@ From developing robotic systems and embedded solutions to applying AI-driven app
         <li><span class="skill-label">Software and Tools</span><span class="skill-value">FreeCAD, MATLAB, ArcGIS, QGIS, GEE, Linux, Git</span></li>
       </ul>
     </div>
-    <div class="tech-box">
+    <div class="tech-box interests-box">
       <div class="tech-box-title">Research Interests</div>
       <ul class="interest-list">
         <li>Autonomous Agricultural Vehicles and Intelligent Field Robotics</li>
@@ -151,6 +154,88 @@ From developing robotic systems and embedded solutions to applying AI-driven app
         <li>Robotic Motion Planning, Control Theory, and Guidance</li>
         <li>UAV-Ground Robot Integration and Precision Crop Monitoring</li>
       </ul>
+      <div class="interest-artwork" aria-hidden="true">
+        <svg viewBox="0 0 560 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="scanCone" x1="422" y1="36" x2="422" y2="148" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2e8de6" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#2e8de6" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="lidarArc" x1="210" y1="90" x2="275" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6cbfff" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#6cbfff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- subtle field crop-row grid -->
+          <g class="art-grid">
+            <line x1="24" y1="68" x2="536" y2="68"/>
+            <line x1="24" y1="94" x2="536" y2="94"/>
+            <line x1="24" y1="120" x2="536" y2="120"/>
+            <line x1="24" y1="146" x2="536" y2="146"/>
+            <line x1="90" y1="56" x2="90" y2="152"/>
+            <line x1="175" y1="56" x2="175" y2="152"/>
+            <line x1="260" y1="56" x2="260" y2="152"/>
+            <line x1="345" y1="56" x2="345" y2="152"/>
+            <line x1="430" y1="56" x2="430" y2="152"/>
+            <line x1="515" y1="56" x2="515" y2="152"/>
+          </g>
+
+          <!-- UAV multispectral scan swath -->
+          <polygon points="422,38 342,146 502,146" fill="url(#scanCone)"/>
+          <ellipse cx="422" cy="142" rx="64" ry="8" class="art-scan-ring"/>
+
+          <!-- UAV to ground rover telemetry link -->
+          <path d="M 410 38 Q 305 28 212 88" class="art-link"/>
+
+          <!-- autonomous rover waypoint path -->
+          <path d="M 48 134 C 122 134, 134 86, 212 86 C 290 86, 304 134, 382 134 L 502 134" class="art-path-base"/>
+          <path d="M 48 134 C 122 134, 134 86, 212 86 C 290 86, 304 134, 382 134 L 502 134" class="art-path-flow"/>
+
+          <!-- lidar / vision perception cone ahead of rover -->
+          <path d="M 222 86 L 274 62 A 56 56 0 0 1 274 110 Z" fill="url(#lidarArc)"/>
+
+          <!-- waypoint nodes -->
+          <g class="art-nodes">
+            <circle cx="48" cy="134" r="4" class="art-node"/>
+            <circle cx="118" cy="116" r="3" class="art-node-dim"/>
+            <circle cx="318" cy="116" r="3" class="art-node-dim"/>
+            <circle cx="422" cy="134" r="4" class="art-node"/>
+            <circle cx="422" cy="134" r="10" class="art-pulse"/>
+            <circle cx="502" cy="134" r="4" class="art-node"/>
+          </g>
+
+          <!-- minimal 4WD autonomous rover -->
+          <g transform="translate(200 86)" class="art-rover">
+            <rect x="-18" y="-12" width="36" height="24" rx="5" class="art-hull"/>
+            <rect x="-13" y="-16" width="10" height="4" rx="1.5" class="art-wheel"/>
+            <rect x="3" y="-16" width="10" height="4" rx="1.5" class="art-wheel"/>
+            <rect x="-13" y="12" width="10" height="4" rx="1.5" class="art-wheel"/>
+            <rect x="3" y="12" width="10" height="4" rx="1.5" class="art-wheel"/>
+            <circle cx="6" cy="0" r="4" class="art-sensor"/>
+            <line x1="-10" y1="0" x2="-2" y2="0" class="art-sensor-line"/>
+          </g>
+
+          <!-- minimal quadcopter UAV -->
+          <g transform="translate(422 28)" class="art-uav">
+            <line x1="-18" y1="-8" x2="18" y2="8" class="art-arm"/>
+            <line x1="-18" y1="8" x2="18" y2="-8" class="art-arm"/>
+            <circle cx="-18" cy="-8" r="6" class="art-rotor"/>
+            <circle cx="18" cy="8" r="6" class="art-rotor"/>
+            <circle cx="-18" cy="8" r="6" class="art-rotor"/>
+            <circle cx="18" cy="-8" r="6" class="art-rotor"/>
+            <rect x="-6" y="-4" width="12" height="8" rx="3" class="art-hull"/>
+            <circle cx="0" cy="0" r="2" class="art-sensor"/>
+          </g>
+
+          <!-- subtle schematic labels -->
+          <text x="48" y="158" class="art-label" text-anchor="middle">WP-01</text>
+          <text x="200" y="61" class="art-label" text-anchor="middle">UGV / SLAM</text>
+          <text x="308" y="42" class="art-label" text-anchor="middle">ROS2 LINK</text>
+          <text x="422" y="12" class="art-label" text-anchor="middle">UAV SCAN</text>
+          <text x="502" y="158" class="art-label" text-anchor="middle">WP-02</text>
+        </svg>
+      </div>
     </div>
   </div>
 </section>
@@ -214,7 +299,7 @@ From developing robotic systems and embedded solutions to applying AI-driven app
 
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
-<script src="assets/js/main.js?v=20261230f"></script>
+<script src="assets/js/main.js?v=20261231g"></script>
 </body>
 </html>
 

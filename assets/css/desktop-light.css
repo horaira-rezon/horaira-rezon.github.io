@@ -58,6 +58,19 @@ header{
   color: #000000;
   border-bottom: 1px solid #2e8de62d;
 }
+.art-grid line {
+  stroke: rgba(0, 0, 0, 0.07);
+}
+.art-hull {
+  fill: #e8f2fc;
+}
+.art-sensor-line,
+.art-arm {
+  stroke: rgba(0, 0, 0, 0.45);
+}
+.art-label {
+  fill: rgba(0, 0, 0, 0.52);
+}
 .show-more-btn {
   color: #232323dc;
 }

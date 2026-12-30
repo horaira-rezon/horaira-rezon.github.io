@@ -1049,6 +1049,9 @@ max-height:50svh;
 flex:0 0 auto;
 margin:0;
 }
+.hero-circuit{
+opacity:0.45;
+}
 .hero-actions{
 gap:.7rem;
 margin-top:1.4rem;
@@ -1186,14 +1189,20 @@ padding:0;
 .hero-stat{
 padding:.7rem .5rem;
 }
+.hero-stat:hover{
+background:transparent;
+}
+.hero-stat:hover strong{
+transform:none;
+}
 .hero-stat + .hero-stat{
 border-left:none;
 }
 .hero-stat:nth-child(even){
-border-left:1px solid rgba(255,255,255,.08);
+border-left:1px solid rgba(255,255,255,.1);
 }
 .hero-stat:nth-child(n+3){
-border-top:1px solid rgba(255,255,255,.08);
+border-top:1px solid rgba(255,255,255,.1);
 }
 .funding-line{
 font-size:.85rem;

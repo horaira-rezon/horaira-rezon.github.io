@@ -286,11 +286,181 @@ document.addEventListener('DOMContentLoaded', () => {
     heroName.style.fontSize = `${(size * target / textWidth).toFixed(2)}px`;
   };
   fitHeroName();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroName);
+
+  /* ---------- Hero UI-aligned PCB circuit ---------- */
+
+  const heroCircuit = document.getElementById('hero-circuit');
+  let circuitIntroDone = false;
+  const buildHeroCircuit = (playIntro = false) => {
+    if (!heroCircuit || !heroBlock) return;
+    if (isMobile()) {
+      heroCircuit.innerHTML = '';
+      return;
+    }
+
+    const W = heroBlock.offsetWidth;
+    const H = heroBlock.offsetHeight;
+    if (W < 600 || H < 300) return;
+
+    const rel = (sel) => {
+      const node = heroBlock.querySelector(sel);
+      if (!node) return null;
+      let left = 0;
+      let top = 0;
+      let curr = node;
+      while (curr && curr !== heroBlock) {
+        left += curr.offsetLeft;
+        top += curr.offsetTop;
+        curr = curr.offsetParent;
+      }
+      const w = node.offsetWidth;
+      const h = node.offsetHeight;
+      return {
+        left,
+        right: left + w,
+        top,
+        bottom: top + h,
+        cx: left + w / 2,
+        cy: top + h / 2,
+        w,
+        h
+      };
+    };
+
+    const img = rel('.profile-img');
+    const name = rel('.name');
+    const badge = rel('.affiliation-badge');
+    const actions = rel('.hero-actions');
+    const stats = rel('.hero-stats');
+    if (!img || !name || !stats) return;
+
+    const ns = 'http://www.w3.org/2000/svg';
+    heroCircuit.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    heroCircuit.innerHTML = '';
+
+    const add = (tag, attrs) => {
+      const node = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+      heroCircuit.appendChild(node);
+      return node;
+    };
+
+    const r = (n) => Math.round(n * 10) / 10;
+    const roundPath = (pts, radius = 24) => {
+      if (pts.length < 2) return '';
+      let d = `M ${r(pts[0][0])} ${r(pts[0][1])}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i - 1];
+        const [x1, y1] = pts[i];
+        const [x2, y2] = pts[i + 1];
+        const dx1 = x1 - x0;
+        const dy1 = y1 - y0;
+        const dx2 = x2 - x1;
+        const dy2 = y2 - y1;
+        const len1 = Math.hypot(dx1, dy1);
+        const len2 = Math.hypot(dx2, dy2);
+        if (!len1 || !len2) continue;
+        const rad = Math.min(radius, len1 * 0.48, len2 * 0.48);
+        const bx = x1 - (dx1 / len1) * rad;
+        const by = y1 - (dy1 / len1) * rad;
+        const ax = x1 + (dx2 / len2) * rad;
+        const ay = y1 + (dy2 / len2) * rad;
+        d += ` L ${r(bx)} ${r(by)} Q ${r(x1)} ${r(y1)} ${r(ax)} ${r(ay)}`;
+      }
+      const last = pts[pts.length - 1];
+      return `${d} L ${r(last[0])} ${r(last[1])}`;
+    };
+
+    let traceIndex = 0;
+    const trace = (pts, dim = false, pulse = false, slow = false, delay = 0, radius = 24) => {
+      const d = roundPath(pts, radius);
+      const baseClass = dim ? 'pcb-trace-dim' : 'pcb-trace';
+      const lineNode = add('path', { d, class: baseClass });
+      const total = Math.max(200, Math.round(lineNode.getTotalLength()));
+      const idx = traceIndex++;
+      const drawDelay = 0.45 + idx * 0.2;
+      const drawDur = slow ? 1.15 : 0.95;
+
+      if (playIntro) {
+        lineNode.classList.add('pcb-trace-draw');
+        lineNode.setAttribute('style', `stroke-dasharray:${total} ${total};stroke-dashoffset:${total};--trace-len:${total};--draw-dur:${drawDur}s;--draw-delay:${drawDelay.toFixed(2)}s`);
+      }
+
+      if (pulse) {
+        const glowNode = add('path', { d, class: 'pcb-pulse-glow' });
+        const coreNode = add('path', { d, class: 'pcb-pulse' });
+        const period = total + 1;
+        const dur = slow ? 7.8 : 6.2;
+        const dotDelay = playIntro ? (drawDelay + drawDur * 0.35) : delay;
+        const style = `stroke-dasharray:0.1 ${total};--dash-start:${period};--dur:${dur}s;--dot-delay:${dotDelay.toFixed(2)}s`;
+        glowNode.setAttribute('style', style);
+        coreNode.setAttribute('style', style);
+      }
+    };
+
+    // Portrait frame perimeter with generous padding around the person
+    const padX = 28;
+    const padTop = 24;
+    const pL = Math.max(18, img.left - padX);
+    const pR = Math.min(stats.left - 34, img.right + padX);
+    const pT = Math.max(24, img.top - padTop);
+
+    // 1. Single continuous bus framing the portrait top and running straight to the right edge
+    trace([
+      [0, pT + 68],
+      [pL, pT + 68],
+      [pL, pT],
+      [W, pT]
+    ], false, true, false, 0, 28);
+
+    // 2. Affiliation badge routed straight to the right edge
+    if (badge) {
+      trace([
+        [badge.right + 12, badge.cy],
+        [W, badge.cy]
+      ], false, true, true, -0.9, 26);
+    }
+
+    // 4. Buttons row (View Work / View CV) routed straight outward to the right
+    if (actions) {
+      trace([
+        [actions.right + 14, actions.cy],
+        [W, actions.cy]
+      ], false, true, false, -2.8, 22);
+    }
+
+    // 5. Minimal calm framing around .hero-stats (no busy vertical drops or animations)
+    const midLeftY = stats.cy;
+    trace([
+      [pR, midLeftY],
+      [stats.left - 12, midLeftY]
+    ], true, false, false, 0, 20);
+    trace([
+      [stats.right + 12, midLeftY],
+      [W, midLeftY]
+    ], true, false, false, 0, 20);
+  };
+
+  const triggerHeroCircuitIntro = () => {
+    if (circuitIntroDone) return;
+    circuitIntroDone = true;
+    buildHeroCircuit(true);
+  };
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      fitHeroName();
+      triggerHeroCircuitIntro();
+    });
+  } else {
+    triggerHeroCircuitIntro();
+  }
   let fitTimer = null;
   window.addEventListener('resize', () => {
     clearTimeout(fitTimer);
-    fitTimer = setTimeout(fitHeroName, 120);
+    fitTimer = setTimeout(() => {
+      fitHeroName();
+      buildHeroCircuit(false);
+    }, 120);
   });
 
   // Hero highlights: count the cards in each section and count up to them.
