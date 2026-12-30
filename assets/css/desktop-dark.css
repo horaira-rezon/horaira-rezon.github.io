@@ -614,7 +614,8 @@ width: 100%;
 .event-link:hover {
   color: #2e8de6;
 }
-#honor {
+#honor,
+#certificates {
   padding: 0 7%;
   margin-bottom: 100px;
 }
@@ -957,7 +958,7 @@ body.no-scroll {
 .contact-links{
   display:flex;
   flex-direction:column;
-  align-items:center;
+  align-items:flex-end;
 }
 .contact-link-item{
   display:grid;
@@ -1712,6 +1713,12 @@ button.doc-action{
   margin-left:auto;
   padding:0;
   font-size:0.9rem;
+}
+.projects-container > .project-box .project-header > .post-date-tag:first-child{
+  margin-left:0;
+}
+.projects-container > .project-box:not([role="button"]){
+  cursor:default;
 }
 .card-meta{
   display:flex;
@@ -2886,4 +2893,33 @@ html.nav-open.lenis-stopped{
 .project-popup .funding-line{
   justify-content:center;
   margin:0.7rem 0 0;
+}
+.cert-doc{
+  padding:0.5rem 0.95rem;
+  border-radius:10px;
+  font-size:0.84rem;
+}
+.cert-doc i{
+  font-size:0.9rem;
+  color:#2e8de6;
+  transition:color 0.3s ease;
+}
+.cert-doc:hover i{
+  color:#ffffff;
+}
+#funded .project-header:has(> .funded-card-doc){
+  position:relative;
+}
+#funded .project-header:has(> .funded-card-doc) .project-title,
+#funded .project-header:has(> .funded-card-doc) .funding-line{
+  padding-right:11.5rem;
+}
+#funded .funded-card-doc{
+  position:absolute;
+  top:50%;
+  right:0;
+  transform:translateY(-50%);
+}
+#funded .funded-card-doc:hover{
+  transform:translateY(calc(-50% - 1px));
 }

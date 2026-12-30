@@ -521,7 +521,8 @@ line-height:30px;
 font-size:1.4rem;
 z-index:10;
 }
-#honor{
+#honor,
+#certificates{
 padding:0 1.2rem;
 margin-bottom:4.5rem;
 }
@@ -565,6 +566,7 @@ align-items:stretch;
 }
 .contact-links{
 width:100%;
+align-items:center;
 }
 .contact-link-item{
 display:grid;
@@ -866,6 +868,29 @@ transform:none;
 }
 .projects-container > .project-box:active{
 border-color:#2e8de659;
+}
+.projects-container > .project-box:not([role="button"]):active{
+border-color:#80808026;
+}
+.projects-container > .project-box .cert-doc{
+grid-column:2;
+justify-self:start;
+margin-top:.65rem;
+padding:.42rem .85rem;
+font-size:.8rem;
+}
+#funded .project-header:has(> .funded-card-doc) .project-title,
+#funded .project-header:has(> .funded-card-doc) .funding-line{
+padding-right:0;
+}
+#funded .funded-card-doc{
+position:static;
+order:4;
+margin-top:.55rem;
+transform:none;
+}
+#funded .funded-card-doc:hover{
+transform:none;
 }
 .card-index{
 font-size:1.1rem;

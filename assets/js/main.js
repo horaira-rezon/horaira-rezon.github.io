@@ -431,7 +431,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const initSectionCards = () => {
-    sourceBoxes = Array.from(document.querySelectorAll('.page-content .project-box'));
+    sourceBoxes = Array.from(document.querySelectorAll('.page-content .project-box'))
+      .filter(box => box.querySelector('.project-details'));
 
     sourceBoxes.forEach((box, i) => {
       box.dataset.boxId = i;
@@ -460,11 +461,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const index = el('span', 'card-index', String(i + 1).padStart(2, '0'));
         index.setAttribute('aria-hidden', 'true');
-        const arrow = el('span', 'card-arrow');
-        arrow.setAttribute('aria-hidden', 'true');
-        arrow.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
         box.insertBefore(index, box.firstChild);
-        header.after(arrow);
+        if (box.querySelector('.project-details')) {
+          const arrow = el('span', 'card-arrow');
+          arrow.setAttribute('aria-hidden', 'true');
+          arrow.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+          header.after(arrow);
+        }
       });
     });
 
@@ -533,7 +536,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tags.children.length) popup.appendChild(tags);
     popup.appendChild(el('div', 'project-popup-title', title));
     const funding = header.querySelector('.funding-line');
-    if (funding) popup.appendChild(funding.cloneNode(true));
+    if (funding) {
+      const fundingClone = funding.cloneNode(true);
+      const headerDoc = header.querySelector(':scope > .funding-doc');
+      if (headerDoc && !fundingClone.querySelector('.funding-doc')) {
+        const docClone = headerDoc.cloneNode(true);
+        docClone.classList.remove('funded-card-doc', 'cert-doc');
+        fundingClone.appendChild(docClone);
+      }
+      popup.appendChild(fundingClone);
+    }
     popup.append(el('div', 'project-popup-divider'), body);
     scroll.appendChild(popup);
     openModal({ content: panel, label: title || 'Details' });
@@ -561,6 +573,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const initShowMore = () => {
     document.querySelectorAll('.page-content .projects-container').forEach(container => {
       const boxes = Array.from(container.querySelectorAll(':scope > .project-box'));
+      boxes.slice(0, 3).forEach(box => box.classList.remove('show-more-hidden'));
       if (boxes.length <= 3) return;
       boxes.slice(3).forEach(box => box.classList.add('show-more-hidden'));
       const wrapper = el('div', 'show-more-btn-wrapper');
