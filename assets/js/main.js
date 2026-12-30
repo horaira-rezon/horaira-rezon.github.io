@@ -12,6 +12,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
 
+  /* ---------- External HTML sections ---------- */
+
+  const loadSections = async () => {
+    const targets = Array.from(document.querySelectorAll('[data-section]'));
+    if (!targets.length) return;
+    await Promise.all(targets.map(async (target) => {
+      const src = target.dataset.section;
+      if (!src) return;
+      try {
+        const response = await fetch(src);
+        if (!response.ok) return;
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const section = doc.querySelector('section');
+        target.innerHTML = section ? section.innerHTML : html;
+      } catch (err) {}
+    }));
+  };
+  const sectionsReady = loadSections();
+
   const storage = {
     get: (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } },
     set: (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} }
@@ -188,7 +208,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { rootMargin: '-45% 0px -50% 0px' });
   menuLinks.forEach(link => {
     const section = document.querySelector(link.getAttribute('href'));
-    if (section) sectionObserver.observe(section);
+    if (section && !section.hasAttribute('data-section') && section.id !== 'contact') {
+      sectionObserver.observe(section);
+    }
   });
 
   /* ---------- Reveal on scroll ---------- */
@@ -202,7 +224,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { root: null, rootMargin: '0px', threshold: 0.08 });
 
-  document.querySelectorAll('.fade-in, .slide-up').forEach(el => observer.observe(el));
+  document.querySelectorAll('.fade-in, .slide-up').forEach(el => {
+    if (!el.hasAttribute('data-section') && el.id !== 'contact') {
+      observer.observe(el);
+    }
+  });
 
   /* ---------- Typewriter ---------- */
 
@@ -268,25 +294,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Hero highlights: count the cards in each section and count up to them.
-  document.querySelectorAll('.hero-stat[data-count]').forEach(stat => {
-    const section = document.querySelector(stat.dataset.count);
-    const total = section ? section.querySelectorAll('.projects-container > .project-box').length : 0;
-    const number = stat.querySelector('strong');
-    const show = (n) => { number.textContent = String(n).padStart(2, '0'); };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      show(total);
-      return;
-    }
-    show(0);
-    const start = performance.now() + 900;
-    const duration = 1200;
-    const tick = (now) => {
-      const t = Math.min(Math.max((now - start) / duration, 0), 1);
-      show(Math.round(total * (1 - Math.pow(1 - t, 3))));
-      if (t < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  });
+  const heroStatsStart = performance.now() + 900;
+  const initHeroStats = () => {
+    document.querySelectorAll('.hero-stat[data-count]').forEach(stat => {
+      const section = document.querySelector(stat.dataset.count);
+      const total = section ? section.querySelectorAll('.projects-container > .project-box').length : 0;
+      const number = stat.querySelector('strong');
+      const show = (n) => { number.textContent = String(n).padStart(2, '0'); };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        show(total);
+        return;
+      }
+      show(0);
+      const duration = 1200;
+      const tick = (now) => {
+        const t = Math.min(Math.max((now - heroStatsStart) / duration, 0), 1);
+        show(Math.round(total * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  };
 
   /* ---------- Popup windows ---------- */
 
@@ -386,42 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- Cards ---------- */
 
-  const sourceBoxes = Array.from(document.querySelectorAll('.page-content .project-box'));
-
-  sourceBoxes.forEach((box, i) => {
-    box.dataset.boxId = i;
-    box.tabIndex = 0;
-    box.setAttribute('role', 'button');
-    box.setAttribute('aria-haspopup', 'dialog');
-  });
-
-  // Card chrome: a running number, an arrow, and for experience cards the
-  // latest role (taken from the details) so every card has a meta line.
-  document.querySelectorAll('.page-content .projects-container').forEach(container => {
-    container.querySelectorAll(':scope > .project-box').forEach((box, i) => {
-      box.style.setProperty('--i', i);
-      const header = box.querySelector('.project-header');
-      if (!header) return;
-      if (!header.querySelector(':scope > .project-tag, :scope > .position-tag')) {
-        const roles = box.querySelectorAll('.project-details .project-header');
-        if (roles.length) {
-          const meta = el('div', 'card-meta');
-          roles[0].querySelectorAll('.post-tag, .post-date-tag').forEach(tag => meta.appendChild(tag.cloneNode(true)));
-          if (roles.length > 1) {
-            meta.appendChild(el('span', 'card-more', `+${roles.length - 1} role${roles.length > 2 ? 's' : ''}`));
-          }
-          header.insertBefore(meta, header.firstChild);
-        }
-      }
-      const index = el('span', 'card-index', String(i + 1).padStart(2, '0'));
-      index.setAttribute('aria-hidden', 'true');
-      const arrow = el('span', 'card-arrow');
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
-      box.insertBefore(index, box.firstChild);
-      header.after(arrow);
-    });
-  });
+  let sourceBoxes = [];
 
   // Skill boxes rise in one after another, like the cards.
   document.querySelectorAll('.technicality-container .tech-box').forEach((box, i) => {
@@ -436,14 +429,54 @@ document.addEventListener('DOMContentLoaded', () => {
     if (/doi\.org|researchgate\.net/i.test(href)) return 'fa-regular fa-file-lines';
     return 'fa-solid fa-globe';
   };
-  document.querySelectorAll('.page-content .link-button a').forEach(link => {
-    const label = link.textContent.replace('⤴', '').trim();
-    link.classList.add('link-pro');
-    link.innerHTML = `<i class="link-icon ${linkIcon(link.href)}" aria-hidden="true"></i>`
-      + '<span class="link-label"></span>'
-      + '<i class="link-arrow fa-solid fa-arrow-right" aria-hidden="true"></i>';
-    link.querySelector('.link-label').textContent = label;
-  });
+
+  const initSectionCards = () => {
+    sourceBoxes = Array.from(document.querySelectorAll('.page-content .project-box'));
+
+    sourceBoxes.forEach((box, i) => {
+      box.dataset.boxId = i;
+      box.tabIndex = 0;
+      box.setAttribute('role', 'button');
+      box.setAttribute('aria-haspopup', 'dialog');
+    });
+
+    // Card chrome: a running number, an arrow, and for experience cards the
+    // latest role (taken from the details) so every card has a meta line.
+    document.querySelectorAll('.page-content .projects-container').forEach(container => {
+      container.querySelectorAll(':scope > .project-box').forEach((box, i) => {
+        box.style.setProperty('--i', i);
+        const header = box.querySelector('.project-header');
+        if (!header) return;
+        if (!header.querySelector(':scope > .project-tag, :scope > .position-tag')) {
+          const roles = box.querySelectorAll('.project-details .project-header');
+          if (roles.length) {
+            const meta = el('div', 'card-meta');
+            roles[0].querySelectorAll('.post-tag, .post-date-tag').forEach(tag => meta.appendChild(tag.cloneNode(true)));
+            if (roles.length > 1) {
+              meta.appendChild(el('span', 'card-more', `+${roles.length - 1} role${roles.length > 2 ? 's' : ''}`));
+            }
+            header.insertBefore(meta, header.firstChild);
+          }
+        }
+        const index = el('span', 'card-index', String(i + 1).padStart(2, '0'));
+        index.setAttribute('aria-hidden', 'true');
+        const arrow = el('span', 'card-arrow');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+        box.insertBefore(index, box.firstChild);
+        header.after(arrow);
+      });
+    });
+
+    document.querySelectorAll('.page-content .link-button a').forEach(link => {
+      const label = link.textContent.replace('⤴', '').trim();
+      link.classList.add('link-pro');
+      link.innerHTML = `<i class="link-icon ${linkIcon(link.href)}" aria-hidden="true"></i>`
+        + '<span class="link-label"></span>'
+        + '<i class="link-arrow fa-solid fa-arrow-right" aria-hidden="true"></i>';
+      link.querySelector('.link-label').textContent = label;
+    });
+  };
 
   // Soft glow that follows the mouse across a card.
   document.addEventListener('pointermove', (e) => {
@@ -525,21 +558,23 @@ document.addEventListener('DOMContentLoaded', () => {
     openModal({ content: panel, label: sectionTitle ? sectionTitle.textContent.trim() : 'All entries' });
   };
 
-  document.querySelectorAll('.page-content .projects-container').forEach(container => {
-    const boxes = Array.from(container.querySelectorAll(':scope > .project-box'));
-    if (boxes.length <= 3) return;
-    boxes.slice(3).forEach(box => box.classList.add('show-more-hidden'));
-    const wrapper = el('div', 'show-more-btn-wrapper');
-    const btn = el('button', 'show-more-btn', 'Show More');
-    btn.type = 'button';
-    btn.setAttribute('aria-haspopup', 'dialog');
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openList(container);
+  const initShowMore = () => {
+    document.querySelectorAll('.page-content .projects-container').forEach(container => {
+      const boxes = Array.from(container.querySelectorAll(':scope > .project-box'));
+      if (boxes.length <= 3) return;
+      boxes.slice(3).forEach(box => box.classList.add('show-more-hidden'));
+      const wrapper = el('div', 'show-more-btn-wrapper');
+      const btn = el('button', 'show-more-btn', 'Show More');
+      btn.type = 'button';
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openList(container);
+      });
+      wrapper.appendChild(btn);
+      container.appendChild(wrapper);
     });
-    wrapper.appendChild(btn);
-    container.appendChild(wrapper);
-  });
+  };
 
   /* ---------- Media: images, documents, maps ---------- */
 
@@ -560,10 +595,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Point the (hidden) gallery images on the page at their thumbnails now.
   // Hidden lazy images are not downloaded, and every popup copy of a card
   // then starts from the small file instead of the full-size photo.
-  document.querySelectorAll('.page-content .gallery-wrapper[data-type="image"]').forEach(wrapper => {
-    const img = wrapper.querySelector('img');
-    if (img && wrapper.dataset.src) img.src = imageVariant(wrapper.dataset.src, 'thumbs');
-  });
+  const initGalleryThumbnails = () => {
+    document.querySelectorAll('.page-content .gallery-wrapper[data-type="image"]').forEach(wrapper => {
+      const img = wrapper.querySelector('img');
+      if (img && wrapper.dataset.src) img.src = imageVariant(wrapper.dataset.src, 'thumbs');
+    });
+  };
 
   // gallery: every image source in the same gallery, so the viewer can step
   // through them with the arrows, the arrow keys or a swipe.
@@ -1100,11 +1137,28 @@ document.addEventListener('DOMContentLoaded', () => {
       if (preview.dataset.url) fetchPreview(preview.dataset.url);
     });
   };
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(prefetchPreviews, { timeout: 3000 });
-  } else {
-    setTimeout(prefetchPreviews, 1500);
-  }
+
+  sectionsReady.then(() => {
+    initHeroStats();
+    initSectionCards();
+    initShowMore();
+    initGalleryThumbnails();
+    document.querySelectorAll('[data-section], #contact').forEach(section => {
+      observer.observe(section);
+      sectionObserver.observe(section);
+    });
+    if (location.hash) {
+      try {
+        const hashTarget = document.querySelector(location.hash);
+        if (hashTarget) hashTarget.scrollIntoView();
+      } catch (err) {}
+    }
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(prefetchPreviews, { timeout: 3000 });
+    } else {
+      setTimeout(prefetchPreviews, 1500);
+    }
+  });
 
   /* ---------- Click routing ---------- */
 

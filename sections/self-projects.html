@@ -1,0 +1,213 @@
+<section id="projects" class="section fade-in">
+  <div class="title" align="center">Self Projects</div>
+  <hr class="line">
+  <div class="projects-container">
+    <div class="project-box">
+        <div class="project-header">
+            <span class="project-tag">Robotics</span>
+            <span class="project-tag">Embedded Systems</span>
+            <div class="project-title">
+                <span>Remote-Controlled 4WD Car with Obstacle Detection and Avoidance</span>
+            </div>
+        </div>
+        <div class="project-details">
+        <p>A four-wheel-drive (4WD) remote-controlled robotic car developed using an Arduino Uno, FlySky FS-i6 transmitter, FS-iA6B receiver, L298N motor driver, and HC-SR04 ultrasonic sensor. The vehicle supports wireless manual control with skid-steering operation and automatic forward-motion restriction when an obstacle is detected.</p>
+        <p>Key features of this project include:</p>
+        <ul class="project-list">
+          <li><b>4WD Configuration:</b> Four DC gear motors arranged in a four-wheel-drive configuration.</li>
+          <li><b>Wireless RC Control:</b> Manual operation using a FlySky FS-i6 transmitter and FS-iA6B receiver.</li>
+          <li><b>iBUS Communication:</b> Receiver communicates with Arduino through the iBUS protocol.</li>
+          <li><b>Skid-Steering Control:</b> Independent speed and direction control of the left and right motor groups.</li>
+          <li><b>Ultrasonic Obstacle Detection:</b> HC-SR04 sensor measures the distance to objects in front of the vehicle.</li>
+          <li><b>Forward-Motion Restriction:</b> Forward throttle is blocked when an obstacle is detected.</li>
+          <li><b>Reverse and Turning Control:</b> Reverse movement and steering remain available on detection.</li>
+          <li><b>PWM Motor Control:</b> Motor speed is controlled using Arduino PWM outputs.</li>
+        </ul>
+        <br>
+        <div class="link-button-section">
+          <span class="link-button"><a href="https://github.com/horaira-rezon/Remote-Controllerd-Rover" target="_blank">Open Project ⤴</a></span>
+        <span class="link-button"><a href="https://youtu.be/cwCUje_lm6g?si=X45_O8sSSqjW6qDp" target="_blank">Project Showcase ⤴</a></span>
+        </div>
+        <br>
+        </div>
+    </div>
+    <div class="project-box">
+        <div class="project-header">
+            <span class="project-tag">Neural Network</span>
+            <span class="project-tag">YOLO</span>
+            <div class="project-title">
+                <span>YOLO Atlas: A Website for YOLO Architecture Modification & Exploration</span>
+            </div>
+        </div>
+        <div class="project-details">
+        <p>An interactive website to learn, edit and AI-modify YOLO architectures. The main idea is to understand how YOLO works internally, visualize its components, and make it easier to study or modify its architecture. The architecture explorer can progressively reveal the network at five levels, from the overall stages down to individual operations and their associated code or mathematics.</p>
+        <p>In this project, 117 YOLO models have been verified against their corresponding PyTorch implementations, checking their layers and associated structural and computational information. Support and verification are not identical for every version and task.</p>
+        <ul class="project-list">
+          <li>Architecture visualization: Explore the internal structure of YOLO models through interactive diagrams.</li>
+          <li>Architecture editing: Add, remove, replace, and reconnect network components.</li>
+          <li>AI-assisted modification: Describe your objective to AI and receive suggested architecture changes, with explanations.</li>
+        </ul>
+        <br>
+        <div class="link-button-section">
+          <span class="link-button"><a href="https://github.com/horaira-rezon/YOLO-Architecture-Explorer" target="_blank">Open Project ⤴</a></span>
+        <span class="link-button"><a href="https://yolo-atlas.vercel.app/" target="_blank">Live Website ⤴</a></span>
+        </div>
+        <br>
+        </div>
+    </div>
+    <div class="project-box">
+        <div class="project-header">
+            <span class="project-tag">GPS</span>
+            <span class="project-tag">Precision Agriculture</span>
+            <div class="project-title">
+                <span>Harvester Coverage Tracker: A Mobile GPS Tracker</span>
+            </div>
+        </div>
+        <div class="project-details">
+        <p>A mobile-first, installable PWA that turns a phone mounted on a combine harvester into a live GPS coverage-mapping tool; tracking exactly which part of a field has been harvested, deduplicating overlapping passes, and reporting total area covered in real time.</p>
+        <p>Mount a phone at the center of the harvester's cutting header, set the header's cutting width, optionally trace the field's boundary on a satellite map, then hit start. As the harvester moves, the app builds a live coverage map. Overlapping passes are automatically merged (never double-counted), and any pass that strays outside the field boundary (e.g. during a turn) is automatically excluded.</p>
+        <ul class="project-list">
+          <li>Esri World Imagery satellite view alongside a standard street map, so field edges are actually visible when drawing a boundary.</li>
+          <li>Continuous location tracking (watchPosition) with GPS accuracy filtering.</li>
+          <li>Each new path segment is buffered to the cutting width and merged into a running coverage polygon using geometric union preventing overlaps.</li>
+          <li>Any coverage that falls outside the marked field boundary (turns, overshoot) is automatically subtracted from the total.</li>
+          <li>Running total area (hectares/acres), GPS accuracy indicator, and session controls (start/pause/resume/stop/reset).</li>
+        </ul>
+        <br>
+        <div class="link-button-section">
+          <span class="link-button"><a href="https://github.com/horaira-rezon/harvestor-area-measurement" target="_blank">Open Project ⤴</a></span>
+        <span class="link-button"><a href="https://horaira-rezon.github.io/harvestor-area-measurement/" target="_blank">Live Website ⤴</a></span>
+        </div>
+        <br>
+        </div>
+    </div>
+    <div class="project-box">
+        <div class="project-header">
+            <span class="project-tag">API Integration</span>
+            <span class="project-tag">AI</span>
+            <div class="project-title">
+                <span>AgriBridge: Agricultural Platform Between Farmers and Researchers</span>
+            </div>
+        </div>
+        <div class="project-details">
+        <p>AgriBridge Intelligence is a comprehensive digital agriculture ecosystem designed to connect smallholder farmers, agronomists, and agricultural researchers. By combining multilingual voice and text processing with advanced AI diagnostics (powered by Google Gemini), AgriBridge captures real-world crop distress signals directly from the field and turns them into actionable research intelligence and localized agricultural support.</p>
+        <p>The core idea behind this project is connecting agricultural problems with agricultural literature and research intelligence. The central philosophy of AgriBridge is the Two-Way Agricultural Intelligence Loop:</p>
+        <ul class="project-list">
+          <li>Farmer to Research: Raw field reports are submitted via voice or text in native languages (including Bangla and English) are translated, parsed, and converted into structured diagnostic datasets.</li>
+          <li>Research to Farmer: Actionable research insights and localized agricultural recommendations are delivered back to farmers through the platform.</li>
+        </ul>
+        <br>
+        <div class="link-button-section">
+          <span class="link-button"><a href="https://github.com/horaira-rezon/AgriBridge-Intelligence" target="_blank">Open Project ⤴</a></span>
+        <span class="link-button"><a href="https://agribridge-intelligence.vercel.app/" target="_blank">Live Website ⤴</a></span>
+        </div>
+        <br>
+        </div>
+    </div>
+    <div class="project-box">
+        <div class="project-header">
+            <span class="project-tag">Object Detection</span>
+            <span class="project-tag">Deep Learning</span>
+            <div class="project-title">
+                <span>A Browser-based Object Detection Platform with COCO Dataset</span>
+            </div>
+        </div>
+        <div class="project-details">
+        <p>A browser-based real-time object detection application powered by YOLO26N and the COCO dataset. The application uses the user's webcam to perform object detection directly inside the browser, with no Python backend, server-side inference, or local model installation required. The YOLO26N ONNX model is loaded from a remote model repository when detection starts. The application does not send frames to a Python server. Instead, the pipeline runs locally inside the user's browser.</p>
+        <p>Object Detection with COCO provides a simple interface for real-time webcam object detection using the 80 classes of the COCO dataset. Users can:</p>
+        <ul class="project-list">
+          <li>Select or deselect individual COCO classes.</li>
+          <li>Start webcam-based object detection.</li>
+          <li>Select an object tracking algorithm.</li>
+          <li>Run the entire pipeline directly in the browser.</li>
+        </ul>
+        <br>
+        <div class="link-button-section">
+          <span class="link-button"><a href="https://github.com/horaira-rezon/Object-Detection-with-Coco" target="_blank">Open Project ⤴</a></span>
+        <span class="link-button"><a href="https://horaira-rezon.github.io/Object-Detection-with-Coco/" target="_blank">Live Website ⤴</a></span>
+        </div>
+        <br>
+        </div>
+    </div>
+    <div class="project-box">
+        <div class="project-header">
+            <span class="project-tag">Computer Vision</span>
+            <span class="project-tag">Deep Learning</span>
+            <div class="project-title">
+                <span>Vision Inference Studio: Real-Time Computer Vision App</span>
+            </div>
+        </div>
+        <div class="project-details">
+        <p>Vision Inference Studio is a desktop app for running computer vision models against a live camera, a video file, or a still image, and watching the results overlaid on the stream in real time. It's built around a simple idea: pick a Vision Task (Classification, Detection, Segmentation, Pose Estimation), pick an Architecture for that task, point it at a Model Weight, and the app handles the rest.</p>
+        <p>It's written in Python with a CustomTkinter interface and OpenCV underneath, and is designed to run comfortably on a laptop as well as lower-power devices like a Raspberry Pi.</p>
+        <ul class="project-list">
+          <li>Run 5 kinds of vision tasks: Image Classification, Object Detection, Instance Segmentation, Semantic Segmentation, and 2D Pose Estimation</li>
+          <li>Feed it from 3 kinds of input (live USB camera/webcam, depth camera, video file, or image file).</li>
+          <li>Track objects across frames with a choice of algorithm among ByteTrack, BotSORT, OC-SORT, and DeepOC-SORT.</li>
+          <li>Filter results by a customizable confidence threshold that governs what's drawn on screen.</li>
+          <li>Isolated R/G/B channel, grayscale, different thresholding techniques, an HSV or HSL mask, or a raw depth view (depth camera).</li>
+          <li>Overlay reference axis lines on the stream (user can nudge the horizontal line up or down).</li>
+          <li>Record video or take screenshots of what's on screen, in three distinct perspectives.</li>
+        </ul>
+        <br>
+        <span class="link-button"><a href="https://github.com/horaira-rezon/Vision-Inference-Studio" target="_blank">Open Project ⤴</a></span>
+        </div>
+    </div>
+    <div class="project-box">
+        <div class="project-header">
+            <span class="project-tag">Spectroscopy</span>
+            <div class="project-title">
+                <span>Affordable Spectroscopic Device for Non-destructive Fruit Quality Analysis</span>
+            </div>
+        </div>
+        <div class="project-details">
+        <p>The farmers of Bangladesh face substantial financial setbacks each year due to inadequate methods for assessing and managing fruit quality. Postharvest losses for fruits in the country are alarmingly high, ranging from 25% to 50% of total production, severely impacting both farmer incomes and the national economy. According to recent studies, the gross monetary loss from poor postharvest handling of fruits in Bangladesh is estimated at Tk. 6,120 to 8,160 million annually. These losses are particularly severe for key fruits like Mango (39.38%), Banana (26.63%), Jackfruit (32%) and Brinjal (22%).</p>
+        <p>At the root of this crisis is the lack of accessible technology and limited awareness among farmers regarding critical quality parameters and proper handling techniques. Assessing internal quality factors like sugar content, acidity, firmness or oil content farmers are forced to rely on manual inspection methods that are often inaccurate and destructive.</p>
+        <p>This project aims to develop an affordable, portable spectroscopic solution that enables non-destructive fruit quality analysis, empowering farmers with the tools they need to make smarter, more profitable decisions.</p>
+        <ul class="project-list">
+          <li>Vis-NIR Spectroscopy was utilized to enable non-destructive assessment of internal fruit quality.</li>
+        </ul>
+        <br>
+        <span class="link-button"><a href="http://dx.doi.org/10.13140/RG.2.2.12466.93122" target="_blank">Poster Link ⤴</a></span>
+        </div>
+    </div>
+    <div class="project-box">
+        <div class="project-header">
+            <span class="project-tag">Embedded Systems</span>
+            <div class="project-title">
+                <span>An Embedded Automated Watering System for Plants</span>
+            </div>
+        </div>
+        <div class="project-details">
+        <p>This is a design of a system that uses an Arduino to intelligently control motors based on input from either an IR Remote or a Soil Moisture Sensor. Think of it as the brain behind a potential Robot or an Automated Watering System. In fact, this setup also functions as a remote-controlled Robot Car, allowing for manual field navigation to check soil moisture and precisely water specific areas. The LCD Screen provides real-time feedback, making the system interactive and informative.</p>
+        <ul class="project-list">
+          <li>Soil moisture levels are monitored by this system.</li>
+          <li>Automatic water pump activation is enabled when moisture levels fall below a defined threshold.</li>
+          <li>Manual navigation of the Robot Car is facilitated via an IR Remote for checking soil conditions and watering specific areas.</li>
+        </ul>
+        <br>
+        <span class="link-button"><a href="https://github.com/Allsabaab/Automated-Watering-System-for-Plants" target="_blank">Open Project ⤴</a></span>
+        </div>
+    </div>
+    <div class="project-box show-more-hidden">
+        <div class="project-header">
+            <span class="project-tag">Software</span>
+            <span class="project-tag">UI</span>
+            <div class="project-title">
+                <span>FarmHub: A Farm Inventory Management System for Farmers</span>
+            </div>
+        </div>
+        <div class="project-details">
+        <p>The Farm Inventory Management System is a powerful tool designed to streamline and optimize farm operations by digitaliizing the management of farm resources, inputs, and equipments. This system helps farmers and farm managers maintain detailed records of availability, purchase records, and equipment types with their basic information, enabling better resource planning and cost control.</p>
+        <ul class="project-list">
+          <li>Comprehensive inventory tracking for Farm Machineries and Equipments.</li>
+          <li>Automated alerts for low stock levels.</li>
+          <li>User-friendly interface for data input and report generation.</li>
+          <li>Integration with mobile devices for on-field data entry.</li>
+        </ul>
+        <br>
+        <span class="link-button"><a href="https://github.com/Allsabaab/Farm-Inventory-Management-System" target="_blank">Live Project ⤴</a></span>
+        </div>
+    </div>
+  </div>
+</section>
