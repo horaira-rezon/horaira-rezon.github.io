@@ -1326,6 +1326,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSectionCards();
     initShowMore();
     initGalleryThumbnails();
+    initFeaturedMarquee();
     document.querySelectorAll('[data-section], #contact').forEach(section => {
       observer.observe(section);
       sectionObserver.observe(section);
@@ -1351,10 +1352,13 @@ document.addEventListener('DOMContentLoaded', () => {
       e.stopPropagation();
       const type = media.dataset.type;
       if (type === 'image') {
+        const featuredMarquee = media.closest('.featured-marquee');
         const grid = media.closest('.media-grid-container');
-        const gallery = grid
-          ? Array.from(grid.querySelectorAll('.clickable-media[data-type="image"]')).map(item => item.dataset.src)
-          : [media.dataset.src];
+        const gallery = featuredMarquee
+          ? Array.from(featuredMarquee.querySelectorAll('.featured-group:first-child .clickable-media[data-type="image"]')).map(item => item.dataset.src)
+          : grid
+            ? Array.from(grid.querySelectorAll('.clickable-media[data-type="image"]')).map(item => item.dataset.src)
+            : [media.dataset.src];
         openImage(media.dataset.src, gallery);
       } else if (type === 'pdf') {
         // Phones open PDFs in their own PDF viewer; desktops use the
@@ -1438,6 +1442,133 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+  /* ---------- Featured activities marquee ---------- */
+
+  function initFeaturedMarquee() {
+    const featuredTrack = document.getElementById('featured-track');
+    if (!featuredTrack) return;
+
+    const firstFeaturedGroup = featuredTrack.querySelector('.featured-group');
+    if (!firstFeaturedGroup) return;
+
+    // Swap in lightweight thumbnails (falling back to original if unavailable)
+    firstFeaturedGroup.querySelectorAll('.featured-card[data-type="image"]').forEach((card) => {
+      const img = card.querySelector('img');
+      const original = card.dataset.src;
+      if (!img || !original) return;
+      img.src = imageVariant(original, 'thumbs');
+      img.addEventListener('error', () => {
+        if (img.getAttribute('src') !== original) img.src = original;
+      });
+    });
+
+    // Clone the group once for a seamless infinite loop
+    const clone = firstFeaturedGroup.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('.featured-card').forEach((card) => {
+      card.removeAttribute('tabindex');
+      const img = card.querySelector('img');
+      if (img) {
+        img.alt = '';
+        const original = card.dataset.src;
+        if (original) {
+          img.addEventListener('error', () => {
+            if (img.getAttribute('src') !== original) img.src = original;
+          });
+        }
+      }
+    });
+    featuredTrack.appendChild(clone);
+
+    const marquee = featuredTrack.parentElement;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SPEED = reducedMotion ? 0 : 48;
+
+    let offset = 0;
+    let currentSpeed = SPEED;
+    let targetSpeed = SPEED;
+    let lastTime = performance.now();
+    let onScreen = true;
+    let drag = null;
+    let moved = false;
+
+    marquee.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') targetSpeed = 0;
+    });
+    marquee.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse') targetSpeed = SPEED;
+    });
+
+    marquee.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = { x: e.clientX, offset, pointerId: e.pointerId, captured: false };
+      moved = false;
+    });
+    marquee.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 6) {
+        moved = true;
+        marquee.classList.add('is-dragging');
+        try {
+          marquee.setPointerCapture(drag.pointerId);
+          drag.captured = true;
+        } catch (err) {}
+      }
+      if (!moved) return;
+      offset = drag.offset - dx;
+      currentSpeed = 0;
+    });
+    const endFeaturedDrag = (e) => {
+      if (drag && drag.captured) {
+        try { marquee.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      drag = null;
+      marquee.classList.remove('is-dragging');
+    };
+    marquee.addEventListener('pointerup', endFeaturedDrag);
+    marquee.addEventListener('pointercancel', endFeaturedDrag);
+
+    // Block click-to-open-viewer when the user dragged the marquee
+    marquee.addEventListener('click', (e) => {
+      if (moved) {
+        moved = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    marquee.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('.featured-card.clickable-media');
+      if (!card) return;
+      e.preventDefault();
+      card.click();
+    });
+
+    new IntersectionObserver((entries) => {
+      onScreen = entries[0].isIntersecting;
+    }).observe(marquee);
+
+    const animateFeatured = (time) => {
+      const delta = Math.min((time - lastTime) / 1000, 0.1);
+      lastTime = time;
+      if (onScreen) {
+        if (!drag) {
+          currentSpeed += (targetSpeed - currentSpeed) * 0.06;
+          offset += currentSpeed * delta;
+        }
+        const width = firstFeaturedGroup.offsetWidth;
+        if (width > 0) {
+          offset = ((offset % width) + width) % width;
+          featuredTrack.style.transform = `translate3d(${-offset}px,0,0)`;
+        }
+      }
+      requestAnimationFrame(animateFeatured);
+    };
+    requestAnimationFrame(animateFeatured);
+  }
 
   /* ---------- Logo loop ---------- */
 

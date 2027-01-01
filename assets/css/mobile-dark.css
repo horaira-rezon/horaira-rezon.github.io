@@ -210,7 +210,7 @@ line-height:1.95;
 }
 #about.section.slide-up.visible{
 padding-top: 15px;
-margin-bottom: 50px;
+margin-bottom: 28px;
 }
 #skills{
 padding:0 1.2rem;
@@ -1219,5 +1219,43 @@ font-size:1.15rem;
 }
 #header .name{
 white-space:normal;
+}
+#featured{
+padding:0 1.2rem;
+margin-bottom:4.5rem;
+}
+.featured-marquee{
+padding:.4rem 0 .8rem;
+}
+.featured-marquee::before,
+.featured-marquee::after{
+width:36px;
+}
+.featured-group{
+gap:.85rem;
+padding-right:.85rem;
+}
+.featured-card{
+width:270px;
+border-radius:12px;
+}
+.featured-card:hover{
+transform:none;
+}
+.featured-overlay{
+padding:.8rem .9rem;
+}
+.featured-tag{
+font-size:.62rem;
+padding:.16rem .55rem;
+}
+.featured-title{
+font-size:.9rem;
+}
+.featured-meta{
+font-size:.72rem;
+}
+.featured-expand{
+display:none;
 }
 }
