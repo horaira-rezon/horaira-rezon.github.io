@@ -407,5 +407,5 @@ header{
 }
 .featured-card:hover{
   border-color:#2e8de6;
-  box-shadow:0 0 0 3px rgba(46, 141, 230, 0.16), 0 14px 28px rgba(0, 0, 0, 0.16);
+  box-shadow:0 0 12px rgba(46, 141, 230, 0.16), 0 12px 28px rgba(0, 0, 0, 0.14);
 }
