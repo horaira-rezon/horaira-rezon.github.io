@@ -1227,10 +1227,6 @@ margin-bottom:4.5rem;
 .featured-marquee{
 padding:.4rem 0 .8rem;
 }
-.featured-marquee::before,
-.featured-marquee::after{
-width:36px;
-}
 .featured-group{
 gap:.85rem;
 padding-right:.85rem;

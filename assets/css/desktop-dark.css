@@ -3143,36 +3143,6 @@ html.nav-open.lenis-stopped{
 .featured-marquee.is-dragging{
   cursor:grabbing;
 }
-.featured-marquee::before,
-.featured-marquee::after{
-  content:"";
-  position:absolute;
-  top:0;
-  bottom:0;
-  width:120px;
-  pointer-events:none;
-  z-index:4;
-}
-.featured-marquee::before{
-  left:0;
-  background:linear-gradient(
-    to right,
-    #131313 0%,
-    rgba(19, 19, 19, 0.9) 25%,
-    rgba(19, 19, 19, 0.45) 65%,
-    transparent 100%
-  );
-}
-.featured-marquee::after{
-  right:0;
-  background:linear-gradient(
-    to left,
-    #131313 0%,
-    rgba(19, 19, 19, 0.9) 25%,
-    rgba(19, 19, 19, 0.45) 65%,
-    transparent 100%
-  );
-}
 .featured-track{
   display:flex;
   align-items:stretch;

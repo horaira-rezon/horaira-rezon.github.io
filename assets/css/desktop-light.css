@@ -401,24 +401,6 @@ header{
 .funding-doc:hover{
   color:#ffffff;
 }
-.featured-marquee::before{
-  background:linear-gradient(
-    to right,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.9) 25%,
-    rgba(255, 255, 255, 0.45) 65%,
-    transparent 100%
-  );
-}
-.featured-marquee::after{
-  background:linear-gradient(
-    to left,
-    #ffffff 0%,
-    rgba(255, 255, 255, 0.9) 25%,
-    rgba(255, 255, 255, 0.45) 65%,
-    transparent 100%
-  );
-}
 .featured-card{
   background:#f4f4f4;
   border-color:rgba(0, 0, 0, 0.14);
