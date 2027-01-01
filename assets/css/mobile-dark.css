@@ -1049,9 +1049,6 @@ max-height:50svh;
 flex:0 0 auto;
 margin:0;
 }
-.hero-circuit{
-opacity:0.45;
-}
 .hero-actions{
 gap:.7rem;
 margin-top:1.4rem;
